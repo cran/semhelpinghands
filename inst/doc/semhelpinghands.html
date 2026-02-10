@@ -359,7 +359,7 @@ them.</p>
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="co">#&gt;     sort_by</span></span>
 <span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a><span class="fu">library</span>(lavaan)</span>
-<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a><span class="co">#&gt; This is lavaan 0.6-19</span></span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a><span class="co">#&gt; This is lavaan 0.6-21</span></span>
 <span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a><span class="co">#&gt; lavaan is FREE software! Please report any bugs.</span></span></code></pre></div>
 </div>
 <div id="manipulate-parameter-estimates-tables" class="section level1">
@@ -894,6 +894,16 @@ options.</p>
 </div>
 <div id="bootstrapping" class="section level1">
 <h1>Bootstrapping</h1>
+<p>2025-11-22: A new package, <a href="https://yangzhen1999.github.io/semboottools/"><code>semboottools</code></a>,
+can do what <code>standardizedSolution_boot_ci()</code> in this package
+do, with more features, as well as some diagnostic functions. The
+function <code>standardizedSolution_boot_ci()</code>, as well as its
+helpers, such as <code>store_boot_def()</code> and
+<code>plot_boot()</code>, will stay in <a href="https://sfcheung.github.io/semhelpinghands/"><code>semhelpinghands</code></a>.
+, but will not be further developed. Users are recommended to use
+<code>semboottools::standardizedSolution_boot()</code> and other
+functions in <a href="https://yangzhen1999.github.io/semboottools/"><code>semboottools</code></a>
+instead of this function.</p>
 <p>One issue with the standardized solution is the confidence intervals.
 They are based on the delta method even if <code>se = &quot;boot&quot;</code> is
 used. For indirect effects, for which bootstrap confidence intervals are
@@ -954,28 +964,28 @@ example:</p>
 <span id="cb23-21"><a href="#cb23-21" tabindex="-1"></a>               <span class="at">data =</span> dvs_ivs,</span>
 <span id="cb23-22"><a href="#cb23-22" tabindex="-1"></a>               <span class="at">estimator =</span> <span class="st">&quot;MLR&quot;</span>)</span>
 <span id="cb23-23"><a href="#cb23-23" tabindex="-1"></a><span class="fu">show_more_options</span>(fit_MLR)</span>
-<span id="cb23-24"><a href="#cb23-24" tabindex="-1"></a><span class="co">#&gt;  Options                             Call    Actual            </span></span>
-<span id="cb23-25"><a href="#cb23-25" tabindex="-1"></a><span class="co">#&gt;  Estimator(s)                        MLR     ML                </span></span>
-<span id="cb23-26"><a href="#cb23-26" tabindex="-1"></a><span class="co">#&gt;  Standard Error (SE)                 default robust.huber.white</span></span>
-<span id="cb23-27"><a href="#cb23-27" tabindex="-1"></a><span class="co">#&gt;  Model Test Statistic(s)             default yuan.bentler.mplus</span></span>
-<span id="cb23-28"><a href="#cb23-28" tabindex="-1"></a><span class="co">#&gt;  How Missing Data is Handled         default listwise          </span></span>
-<span id="cb23-29"><a href="#cb23-29" tabindex="-1"></a><span class="co">#&gt;  Information Matrix (for SE)         default observed          </span></span>
-<span id="cb23-30"><a href="#cb23-30" tabindex="-1"></a><span class="co">#&gt;  Information Matrix (for Model Test) default observed          </span></span>
-<span id="cb23-31"><a href="#cb23-31" tabindex="-1"></a><span class="co">#&gt;  Mean Structure                      default No                </span></span>
+<span id="cb23-24"><a href="#cb23-24" tabindex="-1"></a><span class="co">#&gt;  Options                             Call    Actual                      </span></span>
+<span id="cb23-25"><a href="#cb23-25" tabindex="-1"></a><span class="co">#&gt;  Estimator(s)                        MLR     ML                          </span></span>
+<span id="cb23-26"><a href="#cb23-26" tabindex="-1"></a><span class="co">#&gt;  Standard Error (SE)                 default robust.huber.white          </span></span>
+<span id="cb23-27"><a href="#cb23-27" tabindex="-1"></a><span class="co">#&gt;  Model Test Statistic(s)             default standard, yuan.bentler.mplus</span></span>
+<span id="cb23-28"><a href="#cb23-28" tabindex="-1"></a><span class="co">#&gt;  How Missing Data is Handled         default listwise                    </span></span>
+<span id="cb23-29"><a href="#cb23-29" tabindex="-1"></a><span class="co">#&gt;  Information Matrix (for SE)         default observed                    </span></span>
+<span id="cb23-30"><a href="#cb23-30" tabindex="-1"></a><span class="co">#&gt;  Information Matrix (for Model Test) default observed                    </span></span>
+<span id="cb23-31"><a href="#cb23-31" tabindex="-1"></a><span class="co">#&gt;  Mean Structure                      default No                          </span></span>
 <span id="cb23-32"><a href="#cb23-32" tabindex="-1"></a><span class="co">#&gt;  &#39;x&#39; Fixed                           default TRUE</span></span>
 <span id="cb23-33"><a href="#cb23-33" tabindex="-1"></a>fit_MLR_fiml <span class="ot">&lt;-</span> <span class="fu">sem</span>(<span class="at">model =</span> mod,</span>
 <span id="cb23-34"><a href="#cb23-34" tabindex="-1"></a>                    <span class="at">data =</span> dvs_ivs,</span>
 <span id="cb23-35"><a href="#cb23-35" tabindex="-1"></a>                    <span class="at">estimator =</span> <span class="st">&quot;MLR&quot;</span>,</span>
 <span id="cb23-36"><a href="#cb23-36" tabindex="-1"></a>                    <span class="at">missing =</span> <span class="st">&quot;fiml&quot;</span>)</span>
 <span id="cb23-37"><a href="#cb23-37" tabindex="-1"></a><span class="fu">show_more_options</span>(fit_MLR_fiml)</span>
-<span id="cb23-38"><a href="#cb23-38" tabindex="-1"></a><span class="co">#&gt;  Options                             Call    Actual            </span></span>
-<span id="cb23-39"><a href="#cb23-39" tabindex="-1"></a><span class="co">#&gt;  Estimator(s)                        MLR     ML                </span></span>
-<span id="cb23-40"><a href="#cb23-40" tabindex="-1"></a><span class="co">#&gt;  Standard Error (SE)                 default robust.huber.white</span></span>
-<span id="cb23-41"><a href="#cb23-41" tabindex="-1"></a><span class="co">#&gt;  Model Test Statistic(s)             default yuan.bentler.mplus</span></span>
-<span id="cb23-42"><a href="#cb23-42" tabindex="-1"></a><span class="co">#&gt;  How Missing Data is Handled         fiml    ml                </span></span>
-<span id="cb23-43"><a href="#cb23-43" tabindex="-1"></a><span class="co">#&gt;  Information Matrix (for SE)         default observed          </span></span>
-<span id="cb23-44"><a href="#cb23-44" tabindex="-1"></a><span class="co">#&gt;  Information Matrix (for Model Test) default observed          </span></span>
-<span id="cb23-45"><a href="#cb23-45" tabindex="-1"></a><span class="co">#&gt;  Mean Structure                      default Yes               </span></span>
+<span id="cb23-38"><a href="#cb23-38" tabindex="-1"></a><span class="co">#&gt;  Options                             Call    Actual                      </span></span>
+<span id="cb23-39"><a href="#cb23-39" tabindex="-1"></a><span class="co">#&gt;  Estimator(s)                        MLR     ML                          </span></span>
+<span id="cb23-40"><a href="#cb23-40" tabindex="-1"></a><span class="co">#&gt;  Standard Error (SE)                 default robust.huber.white          </span></span>
+<span id="cb23-41"><a href="#cb23-41" tabindex="-1"></a><span class="co">#&gt;  Model Test Statistic(s)             default standard, yuan.bentler.mplus</span></span>
+<span id="cb23-42"><a href="#cb23-42" tabindex="-1"></a><span class="co">#&gt;  How Missing Data is Handled         fiml    ml                          </span></span>
+<span id="cb23-43"><a href="#cb23-43" tabindex="-1"></a><span class="co">#&gt;  Information Matrix (for SE)         default observed                    </span></span>
+<span id="cb23-44"><a href="#cb23-44" tabindex="-1"></a><span class="co">#&gt;  Information Matrix (for Model Test) default observed                    </span></span>
+<span id="cb23-45"><a href="#cb23-45" tabindex="-1"></a><span class="co">#&gt;  Mean Structure                      default Yes                         </span></span>
 <span id="cb23-46"><a href="#cb23-46" tabindex="-1"></a><span class="co">#&gt;  &#39;x&#39; Fixed                           default TRUE</span></span></code></pre></div>
 </div>
 <div id="recoding-minimization-history" class="section level2">

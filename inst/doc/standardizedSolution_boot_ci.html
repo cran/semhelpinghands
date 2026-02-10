@@ -144,6 +144,29 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; }
 
 
 
+<style type="text/css">
+
+div.csl-bib-body { }
+div.csl-entry {
+clear: both;
+margin-bottom: 0em;
+}
+.hanging div.csl-entry {
+margin-left:2em;
+text-indent:-2em;
+}
+div.csl-left-margin {
+min-width:2em;
+float:left;
+}
+div.csl-right-inline {
+margin-left:2em;
+padding-left:1em;
+}
+div.csl-indent {
+margin-left: 2em;
+}
+</style>
 
 <style type="text/css">body {
 background-color: #fff;
@@ -343,6 +366,27 @@ Standardized Solution in lavaan</h1>
 
 
 
+<div id="note" class="section level1">
+<h1>Note</h1>
+<p>2025-11-22: A new package, <a href="https://yangzhen1999.github.io/semboottools/"><code>semboottools</code></a>
+<span class="citation">(Yang &amp; Cheung, 2026)</span>, can do what
+<code>standardizedSolution_boot_ci()</code> in this package does, with
+more features, as well as some diagnostic functions:</p>
+<ul>
+<li>Yang, W., &amp; Cheung, S. F. (2026). Forming bootstrap confidence
+intervals and examining bootstrap distributions of standardized
+coefficients in structural equation modelling: A simplified workflow
+using the R package <code>semboottools</code>. <em>Behavior Research
+Methods, 58</em>(2), 38. <a href="https://doi.org/10.3758/s13428-025-02911-z" class="uri">https://doi.org/10.3758/s13428-025-02911-z</a></li>
+</ul>
+<p>The function <code>standardizedSolution_boot_ci()</code>, as well as
+its helpers, such as <code>store_boot_def()</code> and
+<code>plot_boot()</code>, will stay in <a href="https://sfcheung.github.io/semhelpinghands/"><code>semhelpinghands</code></a>.
+, but will not be further developed. Users are recommended to use
+<code>semboottools::standardizedSolution_boot()</code> and other
+functions in <a href="https://yangzhen1999.github.io/semboottools/"><code>semboottools</code></a>
+instead of this function.</p>
+</div>
 <div id="introduction" class="section level1">
 <h1>Introduction</h1>
 <p>This document introduces the function
@@ -494,7 +538,7 @@ solution by those from the <em>standardized</em> solution.</p>
 text-format, add <code>standardized_only = FALSE</code> when calling
 <code>print()</code>.</p>
 </div>
-<div id="note" class="section level1">
+<div id="note-1" class="section level1">
 <h1>Note</h1>
 <p>The function <code>standardizedSolution_boot_ci()</code> takes some
 time to run because it retrieves the estimates of the unstandardized
@@ -511,6 +555,18 @@ group for lavaan</a>. It is not a versatile function and used some
 “tricks” to do the work. A more reliable way is to use function like
 <code>lavaan::bootstrapLavaan()</code>. Nevertheless, this simple
 function is good enough for the cases I encountered in my work.</p>
+</div>
+<div id="references" class="section level1 unnumbered">
+<h1 class="unnumbered">Reference(s)</h1>
+<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0" line-spacing="2">
+<div id="ref-yang_forming_2026" class="csl-entry">
+Yang, W., &amp; Cheung, S. F. (2026). Forming bootstrap confidence
+intervals and examining bootstrap distributions of standardized
+coefficients in structural equation modelling: <span>A</span> simplified
+workflow using the <span>R</span> package semboottools. <em>Behavior
+Research Methods</em>, <em>58</em>(2), 38. <a href="https://doi.org/10.3758/s13428-025-02911-z">https://doi.org/10.3758/s13428-025-02911-z</a>
+</div>
+</div>
 </div>
 <div class="footnotes footnotes-end-of-document">
 <hr />
