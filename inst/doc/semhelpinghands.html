@@ -359,7 +359,7 @@ them.</p>
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="co">#&gt;     sort_by</span></span>
 <span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a><span class="fu">library</span>(lavaan)</span>
-<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a><span class="co">#&gt; This is lavaan 0.7-1.2981</span></span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a><span class="co">#&gt; This is lavaan 0.7-4</span></span>
 <span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a><span class="co">#&gt; lavaan is FREE software! Please report any bugs.</span></span></code></pre></div>
 </div>
 <div id="manipulate-parameter-estimates-tables" class="section level1">
@@ -951,14 +951,14 @@ example:</p>
 <span id="cb23-8"><a href="#cb23-8" tabindex="-1"></a>fit_default <span class="ot">&lt;-</span> <span class="fu">sem</span>(<span class="at">model =</span> mod,</span>
 <span id="cb23-9"><a href="#cb23-9" tabindex="-1"></a>                   <span class="at">data =</span> dvs_ivs)</span>
 <span id="cb23-10"><a href="#cb23-10" tabindex="-1"></a><span class="fu">show_more_options</span>(fit_default)</span>
-<span id="cb23-11"><a href="#cb23-11" tabindex="-1"></a><span class="co">#&gt;  Options                             Call    Actual  </span></span>
-<span id="cb23-12"><a href="#cb23-12" tabindex="-1"></a><span class="co">#&gt;  Estimator(s)                        default ML      </span></span>
-<span id="cb23-13"><a href="#cb23-13" tabindex="-1"></a><span class="co">#&gt;  Standard Error (SE)                 default standard</span></span>
-<span id="cb23-14"><a href="#cb23-14" tabindex="-1"></a><span class="co">#&gt;  Model Test Statistic(s)             default standard</span></span>
-<span id="cb23-15"><a href="#cb23-15" tabindex="-1"></a><span class="co">#&gt;  How Missing Data is Handled         default listwise</span></span>
-<span id="cb23-16"><a href="#cb23-16" tabindex="-1"></a><span class="co">#&gt;  Information Matrix (for SE)         default expected</span></span>
-<span id="cb23-17"><a href="#cb23-17" tabindex="-1"></a><span class="co">#&gt;  Information Matrix (for Model Test) default expected</span></span>
-<span id="cb23-18"><a href="#cb23-18" tabindex="-1"></a><span class="co">#&gt;  Mean Structure                      default No      </span></span>
+<span id="cb23-11"><a href="#cb23-11" tabindex="-1"></a><span class="co">#&gt;  Options                             Call    Actual                            </span></span>
+<span id="cb23-12"><a href="#cb23-12" tabindex="-1"></a><span class="co">#&gt;  Estimator(s)                        default ML                                </span></span>
+<span id="cb23-13"><a href="#cb23-13" tabindex="-1"></a><span class="co">#&gt;  Standard Error (SE)                 default standard                          </span></span>
+<span id="cb23-14"><a href="#cb23-14" tabindex="-1"></a><span class="co">#&gt;  Model Test Statistic(s)             default standard, browne.residual.nt.model</span></span>
+<span id="cb23-15"><a href="#cb23-15" tabindex="-1"></a><span class="co">#&gt;  How Missing Data is Handled         default listwise                          </span></span>
+<span id="cb23-16"><a href="#cb23-16" tabindex="-1"></a><span class="co">#&gt;  Information Matrix (for SE)         default expected                          </span></span>
+<span id="cb23-17"><a href="#cb23-17" tabindex="-1"></a><span class="co">#&gt;  Information Matrix (for Model Test) default expected                          </span></span>
+<span id="cb23-18"><a href="#cb23-18" tabindex="-1"></a><span class="co">#&gt;  Mean Structure                      default No                                </span></span>
 <span id="cb23-19"><a href="#cb23-19" tabindex="-1"></a><span class="co">#&gt;  &#39;x&#39; Fixed                           default TRUE</span></span>
 <span id="cb23-20"><a href="#cb23-20" tabindex="-1"></a>fit_MLR <span class="ot">&lt;-</span> <span class="fu">sem</span>(<span class="at">model =</span> mod,</span>
 <span id="cb23-21"><a href="#cb23-21" tabindex="-1"></a>               <span class="at">data =</span> dvs_ivs,</span>

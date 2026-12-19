@@ -1,6 +1,6 @@
 Package: semhelpinghands
 Title: Helper Functions for Structural Equation Modeling
-Version: 0.1.15
+Version: 0.1.16
 Authors@R: person(given = "Shu Fai",
            family = "Cheung",
            role = c("aut", "cre"),
@@ -23,11 +23,11 @@ Config/testthat/parallel: true
 Config/testthat/edition: 3
 Imports: lavaan, boot, rlang, ggplot2, ggrepel, utils
 VignetteBuilder: knitr
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.2
 NeedsCompilation: no
-Packaged: 2026-07-08 10:01:28 UTC; shufa
+Packaged: 2026-12-18 10:41:03 UTC; shufa
 Author: Shu Fai Cheung [aut, cre] (ORCID:
     <https://orcid.org/0000-0002-9871-9448>)
 Maintainer: Shu Fai Cheung <shufai.cheung@gmail.com>
 Repository: CRAN
-Date/Publication: 2026-07-08 12:40:02 UTC
+Date/Publication: 2026-12-19 01:20:08 UTC

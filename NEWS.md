@@ -1,3 +1,18 @@
+# semhelpinghands 0.1.16
+
+## Miscellaneous
+
+- Replaced `packageDescription()`
+  by `packageVersion()` in some tests
+  and checks.
+  (0.1.15.1)
+
+## Minor Fixes
+
+- Fixed a warning from `fitMeasures_by_models()`
+  when the list has four or more models.
+  (0.1.15.2)
+
 # semhelpinghands 0.1.15
 
 ## Miscellaneous
